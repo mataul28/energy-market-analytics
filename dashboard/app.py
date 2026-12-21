@@ -73,7 +73,12 @@ c4.metric(
     "Demand Completeness",
     f"{df['demand_mw'].notna().mean() * 100:.2f}%"
 )
-
+# Dashboard tabs
+tab1, tab2, tab3 = st.tabs([
+    "Electricity Demand",
+    "Forecast Performance",
+    "Demand Response"
+])
 # Dashboard tabs
 tab1, tab2, tab3 = st.tabs([
     "Electricity Demand",
