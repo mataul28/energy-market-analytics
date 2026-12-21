@@ -79,12 +79,6 @@ tab1, tab2, tab3 = st.tabs([
     "Forecast Performance",
     "Demand Response"
 ])
-# Dashboard tabs
-tab1, tab2, tab3 = st.tabs([
-    "Electricity Demand",
-    "Forecast Performance",
-    "Demand Response"
-])
 
 with tab1:
 
