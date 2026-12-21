@@ -1,0 +1,11 @@
+model,safety_margin_mw,dispatch_trigger_mw,dispatch_hours,correct_dispatches,false_alarms,missed_hours,precision_pct,recall_pct,reduction_mwh,peak_reduction_mw
+Random Forest,0,131632.5,5,0,5,6,0.0,0.0,500,0.0
+Random Forest,2500,129132.5,12,0,12,6,0.0,0.0,1200,0.0
+Random Forest,5000,126632.5,20,0,20,6,0.0,0.0,2000,0.0
+Random Forest,7500,124132.5,31,0,31,6,0.0,0.0,3100,0.0
+Random Forest,10000,121632.5,37,0,37,6,0.0,0.0,3700,0.0
+Published Forecast,0,131632.5,0,0,0,6,,0.0,0,0.0
+Published Forecast,2500,129132.5,3,1,2,5,33.33333333333333,16.666666666666664,300,0.0
+Published Forecast,5000,126632.5,8,2,6,4,25.0,33.33333333333333,800,100.0
+Published Forecast,7500,124132.5,16,5,11,1,31.25,83.33333333333334,1600,100.0
+Published Forecast,10000,121632.5,32,6,26,0,18.75,100.0,3200,100.0

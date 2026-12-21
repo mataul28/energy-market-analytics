@@ -1,0 +1,67 @@
+,data_type,missing_values,missing_percentage
+Balancing Authority,str,0,0.0
+Data Date,str,0,0.0
+Hour Number,int64,0,0.0
+Local Time at End of Hour,str,0,0.0
+UTC Time at End of Hour,str,0,0.0
+Demand Forecast (MW),float64,25,0.29
+Demand (MW),float64,25,0.29
+Net Generation (MW),float64,25,0.29
+Total Interchange (MW),float64,25,0.29
+Sum(Valid DIBAs) (MW),float64,26,0.3
+Demand (MW) (Imputed),float64,8736,99.73
+Net Generation (MW) (Imputed),float64,8736,99.73
+Total Interchange (MW) (Imputed),float64,8760,100.0
+Demand (MW) (Adjusted),float64,1,0.01
+Net Generation (MW) (Adjusted),float64,1,0.01
+Total Interchange (MW) (Adjusted),float64,25,0.29
+Net Generation (MW) from Coal,float64,28,0.32
+Net Generation (MW) from Natural Gas,float64,28,0.32
+Net Generation (MW) from Nuclear,float64,28,0.32
+Net Generation (MW) from All Petroleum Products,float64,28,0.32
+Net Generation (MW) from Hydropower Excluding Pumped Storage,float64,28,0.32
+Net Generation (MW) from Pumped Storage,float64,8760,100.0
+Net Generation (MW) from Solar without Integrated Battery Storage,float64,28,0.32
+Net Generation (MW) from Solar with Integrated Battery Storage,float64,8760,100.0
+Net Generation (MW) from Wind without Integrated Battery Storage,float64,28,0.32
+Net Generation (MW) from Wind with Integrated Battery Storage,float64,8760,100.0
+Net Generation (MW) from Battery Storage,float64,8760,100.0
+Net Generation (MW) from Other Energy Storage,float64,8760,100.0
+Net Generation (MW) from Unknown Energy Storage,float64,8760,100.0
+Net Generation (MW) from Geothermal,float64,8760,100.0
+Net Generation (MW) from Other Fuel Sources,float64,28,0.32
+Net Generation (MW) from Unknown Fuel Sources,float64,8760,100.0
+Net Generation (MW) from Coal (Imputed),float64,8733,99.69
+Net Generation (MW) from Natural Gas (Imputed),float64,8733,99.69
+Net Generation (MW) from Nuclear (Imputed),float64,8733,99.69
+Net Generation (MW) from All Petroleum Products (Imputed),float64,8733,99.69
+Net Generation (MW) from Hydropower Excluding Pumped Storage (Imputed),float64,8733,99.69
+Net Generation (MW) from Pumped Storage (Imputed),float64,8760,100.0
+Net Generation (MW) from Solar without Integrated Battery Storage (Imputed),float64,8733,99.69
+Net Generation (MW) from Solar with Integrated Battery Storage (Imputed),float64,8760,100.0
+Net Generation (MW) from Wind without Integrated Battery Storage (Imputed),float64,8733,99.69
+Net Generation (MW) from Wind with Integrated Battery Storage (Imputed),float64,8760,100.0
+Net Generation (MW) from Battery Storage (Imputed),float64,8760,100.0
+Net Generation (MW) from Other Energy Storage (Imputed),float64,8760,100.0
+Net Generation (MW) from Unknown Energy Storage (Imputed),float64,8760,100.0
+Net Generation (MW) from Geothermal (Imputed),float64,8760,100.0
+Net Generation (MW) from Other Fuel Sources (Imputed),float64,8733,99.69
+Net Generation (MW) from Unknown Fuel Sources (Imputed),float64,8760,100.0
+Net Generation (MW) from Coal (Adjusted),float64,1,0.01
+Net Generation (MW) from Natural Gas (Adjusted),float64,1,0.01
+Net Generation (MW) from Nuclear (Adjusted),float64,1,0.01
+Net Generation (MW) from All Petroleum Products (Adjusted),float64,1,0.01
+Net Generation (MW) from Hydropower Excluding Pumped Storage (Adjusted),float64,1,0.01
+Net Generation (MW) from Pumped Storage  (Adjusted),float64,8760,100.0
+Net Generation (MW) from Solar without Integrated Battery Storage (Adjusted),float64,1,0.01
+Net Generation (MW) from Solar witho Integrated Battery Storage (Adjusted),float64,8760,100.0
+Net Generation (MW) from Wind without Integrated Battery Storage (Adjusted),float64,1,0.01
+Net Generation (MW) from Wind with Integrated Battery Storage (Adjusted),float64,8760,100.0
+Net Generation (MW) from Battery Storage (Adjusted),float64,8760,100.0
+Net Generation (MW) from Other Energy Storage (Adjusted),float64,8760,100.0
+Net Generation (MW) from Unknown Energy Storage (Adjusted),float64,8760,100.0
+Net Generation (MW) from Geothermal (Adjusted),float64,8760,100.0
+Net Generation (MW) from Other Fuel Sources (Adjusted),float64,1,0.01
+Net Generation (MW) from Unknown Fuel Sources (Adjusted),float64,8760,100.0
+Region,str,0,0.0
+timestamp_utc,"datetime64[us, UTC]",0,0.0

@@ -1,0 +1,1 @@
+\copy pjm_hourly_energy FROM 'data/processed/pjm_energy_2025_clean.csv' WITH (FORMAT CSV, HEADER TRUE);
