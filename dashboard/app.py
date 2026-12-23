@@ -156,16 +156,14 @@ with tab1:
     st.caption("Historical demand is displayed in gigawatts (GW); timestamps use Eastern Time.")
 
     daily = (
-        valid.set_index("timestamp_local")["demand_gw"]
+        df.set_index("timestamp_local")["demand_gw"]
         .resample("D")
-        .agg(["mean", "max", "count"])
+        .agg(["mean", "max", "count", "size"])
         .reset_index()
     )
-    daily["day_hours"] = daily["timestamp_local"].dt.days_in_month.map(
-        lambda _: 24
-    )
-    # Avoid displaying partial daily aggregates as complete daily observations.
-    daily.loc[daily["count"] < 24, ["mean", "max"]] = float("nan")
+    # Compare valid observations with source rows, not a fixed 24-hour rule.
+    # This correctly handles daylight-saving transition days in Eastern Time.
+    daily.loc[daily["count"] != daily["size"], ["mean", "max"]] = float("nan")
 
     fig = go.Figure()
     fig.add_trace(go.Scatter(
@@ -199,6 +197,7 @@ with tab1:
             title="Monthly observed peak demand",
         )
         fig_month.update_layout(margin=dict(l=10, r=10, t=55, b=10), showlegend=False)
+        fig_month.update_yaxes(rangemode="tozero")
         st.plotly_chart(fig_month, use_container_width=True)
 
     hourly = (
