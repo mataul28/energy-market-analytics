@@ -418,8 +418,8 @@ with tab3:
     variable_cost = evaluated_mwh * (activation_cost + customer_incentive)
     net_value = gross_value - variable_cost - fixed_program_cost
     breakeven_value = (
-        activation_cost + customer_incentive
-        + (fixed_program_cost / evaluated_mwh if evaluated_mwh > 0 else 0.0)
+        activation_cost + customer_incentive + fixed_program_cost / evaluated_mwh
+        if evaluated_mwh > 0 else None
     )
 
     e1, e2, e3, e4 = st.columns(4)
@@ -433,11 +433,17 @@ with tab3:
         delta_color="normal" if net_value >= 0 else "inverse",
     )
 
-    st.markdown(
-        f"**Break-even avoided energy value:** ${breakeven_value:,.2f}/MWh. "
-        "At this input value, modeled gross value equals the modeled variable "
-        "and fixed costs for the selected test-window scenario."
-    )
+    if breakeven_value is not None:
+        st.markdown(
+            f"**Break-even avoided energy value:** ${breakeven_value:,.2f}/MWh. "
+            "At this input value, modeled gross value equals the modeled variable "
+            "and fixed costs for the selected test-window scenario."
+        )
+    else:
+        st.warning(
+            "No curtailed energy is recorded for this selected scenario. "
+            "A break-even value per MWh cannot be calculated."
+        )
 
     curve_floor = max(0.0, activation_cost + customer_incentive)
     curve_ceiling = curve_floor + 200.0
@@ -461,10 +467,11 @@ with tab3:
         title="Net value sensitivity to avoided energy value",
     )
     fig_econ.add_hline(y=0, line_dash="dash", line_color="#D95D65")
-    fig_econ.add_vline(
-        x=breakeven_value, line_dash="dot", line_color="#16A34A",
-        annotation_text="Break-even",
-    )
+    if breakeven_value is not None:
+        fig_econ.add_vline(
+            x=breakeven_value, line_dash="dot", line_color="#16A34A",
+            annotation_text="Break-even",
+        )
     fig_econ.update_layout(margin=dict(l=10, r=10, t=55, b=10))
     st.plotly_chart(fig_econ, use_container_width=True)
 
