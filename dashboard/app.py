@@ -380,6 +380,103 @@ with tab3:
     })
     st.dataframe(comparison.round(2), use_container_width=True, hide_index=True)
 
+    st.markdown("### Commercial value scenario")
+    st.caption(
+        "Illustrative economics for the selected historical test-window scenario. "
+        "These are user-adjustable assumptions, not observed PJM prices, market "
+        "settlement rates, customer contracts, or actual Voltus revenue."
+    )
+
+    econ_a, econ_b, econ_c = st.columns(3)
+    with econ_a:
+        value_per_mwh = st.number_input(
+            "Illustrative avoided energy value ($/MWh)",
+            min_value=0.0, max_value=5000.0, value=50.0, step=5.0,
+            help="Scenario input only. Replace with matched PJM hourly LMP or a documented avoided-cost value for a market-backed case."
+        )
+    with econ_b:
+        activation_cost = st.number_input(
+            "Activation cost ($/MWh)",
+            min_value=0.0, max_value=5000.0, value=10.0, step=1.0,
+            help="Illustrative variable operating cost per curtailed MWh."
+        )
+    with econ_c:
+        customer_incentive = st.number_input(
+            "Customer incentive ($/MWh)",
+            min_value=0.0, max_value=5000.0, value=20.0, step=1.0,
+            help="Illustrative payment or incentive to participating customers per curtailed MWh."
+        )
+
+    fixed_program_cost = st.number_input(
+        "Fixed program cost for this test window ($)",
+        min_value=0.0, max_value=100000000.0, value=0.0, step=1000.0,
+        help="Optional fixed operating, technology, or administration cost allocated to the selected evaluation window."
+    )
+
+    evaluated_mwh = float(selected["reduction_mwh"])
+    gross_value = evaluated_mwh * value_per_mwh
+    variable_cost = evaluated_mwh * (activation_cost + customer_incentive)
+    net_value = gross_value - variable_cost - fixed_program_cost
+    breakeven_value = (
+        activation_cost + customer_incentive
+        + (fixed_program_cost / evaluated_mwh if evaluated_mwh > 0 else 0.0)
+    )
+
+    e1, e2, e3, e4 = st.columns(4)
+    e1.metric("Estimated curtailed energy", f"{evaluated_mwh:,.0f} MWh")
+    e2.metric("Illustrative gross value", f"${gross_value:,.0f}")
+    e3.metric("Illustrative total costs", f"${variable_cost + fixed_program_cost:,.0f}")
+    e4.metric(
+        "Illustrative net value",
+        f"${net_value:,.0f}",
+        delta="Positive scenario" if net_value >= 0 else "Negative scenario",
+        delta_color="normal" if net_value >= 0 else "inverse",
+    )
+
+    st.markdown(
+        f"**Break-even avoided energy value:** ${breakeven_value:,.2f}/MWh. "
+        "At this input value, modeled gross value equals the modeled variable "
+        "and fixed costs for the selected test-window scenario."
+    )
+
+    curve_floor = max(0.0, activation_cost + customer_incentive)
+    curve_ceiling = curve_floor + 200.0
+    value_grid = list(range(int(curve_floor), int(curve_ceiling) + 1, 5))
+    if not value_grid:
+        value_grid = [curve_floor, curve_ceiling]
+    economics_curve = pd.DataFrame({
+        "Avoided energy value ($/MWh)": value_grid,
+    })
+    economics_curve["Illustrative net value ($)"] = (
+        evaluated_mwh
+        * (economics_curve["Avoided energy value ($/MWh)"]
+           - activation_cost - customer_incentive)
+        - fixed_program_cost
+    )
+    fig_econ = px.line(
+        economics_curve,
+        x="Avoided energy value ($/MWh)",
+        y="Illustrative net value ($)",
+        markers=True,
+        title="Net value sensitivity to avoided energy value",
+    )
+    fig_econ.add_hline(y=0, line_dash="dash", line_color="#D95D65")
+    fig_econ.add_vline(
+        x=breakeven_value, line_dash="dot", line_color="#16A34A",
+        annotation_text="Break-even",
+    )
+    fig_econ.update_layout(margin=dict(l=10, r=10, t=55, b=10))
+    st.plotly_chart(fig_econ, use_container_width=True)
+
+    st.info(
+        "Scope and limitations: this calculation values modeled curtailed MWh "
+        "using a user-entered avoided-value assumption. It does not calculate "
+        "PJM capacity payments, ancillary-service revenue, performance penalties, "
+        "locational settlement, taxes, customer baseline adjustments, or actual "
+        "program profitability. The dispatch sensitivity is based on the project's "
+        "historical evaluation window, not a full-year operating forecast."
+    )
+
     st.warning(
         "At a 7,500 MW margin, the project's existing sensitivity results show "
         "different outcomes by forecast approach: the Published Forecast detects "
