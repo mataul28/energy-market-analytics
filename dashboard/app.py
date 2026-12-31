@@ -156,13 +156,10 @@ completeness = (
     valid.shape[0] / df.shape[0] * 100
 )
 
-max_ramp_mw = (
-    valid.sort_values("timestamp_local")
-    ["demand_mw"]
-    .diff()
-    .abs()
-    .max()
-)
+ordered = valid.dropna(subset=["timestamp_local"]).sort_values("timestamp_local")
+# Do not treat changes across missing observations as hourly ramps.
+consecutive = ordered["timestamp_local"].diff().eq(pd.Timedelta(hours=1))
+max_ramp_mw = ordered["demand_mw"].diff().abs().where(consecutive).max()
 
 
 # ---------- Sidebar ----------
@@ -375,7 +372,7 @@ with tab1:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -431,7 +428,7 @@ with tab1:
 
         st.plotly_chart(
             fig_month,
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -481,7 +478,7 @@ with tab1:
 
         st.plotly_chart(
             fig_hour,
-            use_container_width=True
+            width="stretch"
         )
 
 
@@ -566,7 +563,7 @@ with tab2:
 
     st.plotly_chart(
         fig_perf,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -582,7 +579,7 @@ with tab2:
 
     st.dataframe(
         display_perf.round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -692,9 +689,8 @@ with tab2:
 
     else:
 
-        view = forecast_df[
-            forecast_df["date"] == date_range
-        ]
+        view = forecast_df.iloc[0:0]
+        st.caption("Select both a start and end date to display the series.")
 
 
     if not view.empty:
@@ -743,7 +739,7 @@ with tab2:
 
         st.plotly_chart(
             fig_actual,
-            use_container_width=True
+            width="stretch"
         )
 
     else:
@@ -786,7 +782,8 @@ with tab3:
 
     selected_model = st.selectbox(
         "Forecasting approach",
-        model_options
+        model_options,
+        index=model_options.index("Published Forecast") if "Published Forecast" in model_options else 0
     )
 
     model_sensitivity = sensitivity[
@@ -859,7 +856,7 @@ with tab3:
 
     st.dataframe(
         details.round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -895,7 +892,7 @@ with tab3:
 
     st.plotly_chart(
         fig_dr,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -932,7 +929,7 @@ with tab3:
 
     st.dataframe(
         comparison.round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1013,6 +1010,11 @@ with tab3:
     # Economic calculations
     evaluated_mwh = float(
         selected["reduction_mwh"]
+    )
+    st.caption(
+        "This scenario assumes the same avoided value for every modeled curtailed "
+        "MWh, including false-alarm dispatches. It does not demonstrate that "
+        "those hours would actually realize the assumed value."
     )
 
     gross_value = (
@@ -1173,7 +1175,7 @@ with tab3:
 
     st.plotly_chart(
         fig_econ,
-        use_container_width=True
+        width="stretch"
     )
 
 
