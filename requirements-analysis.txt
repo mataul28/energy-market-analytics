@@ -1,0 +1,9 @@
+# Optional environment for rerunning the analysis notebooks.
+-r requirements.txt
+numpy
+scikit-learn
+matplotlib
+seaborn
+jupyter
+openpyxl
+requests
