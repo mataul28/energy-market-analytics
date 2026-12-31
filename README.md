@@ -78,11 +78,33 @@ The interactive dashboard contains three analytical sections:
 - Forecast Performance
 - Demand Response
 
-Run locally:
+### Run locally
 
-`pip install -r requirements.txt`
+Requires Python 3.12 (recommended). From the repository root:
 
-`streamlit run dashboard/app.py`
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+streamlit run dashboard/app.py
+```
+
+Install the optional research environment with `python -m pip install -r requirements-analysis.txt` if rerunning notebooks. The dashboard itself reads the committed processed CSV and report outputs; it does not require a running PostgreSQL server.
+
+### Smoke test
+
+Run `python -m unittest discover -s tests` after installing the dashboard dependencies. The test checks all three sections and both demand-response forecast selections against the repository data.
+
+### Deployment configuration
+
+- Repository: `mataul28/energy-market-analytics`
+- Main file: `dashboard/app.py`
+- Python version: 3.12 (recommended)
+- Runtime dependencies: `requirements.txt`
+
+Deploy the reviewed branch or main branch via Streamlit Community Cloud and confirm that all three tabs load before sharing a public app link.
+
+The Demand Response section includes illustrative commercial sensitivity, variable and fixed costs, and break-even avoided energy value. The values are user-entered assumptions, not actual PJM market prices or realized program revenue.
 
 ## Limitations
 
